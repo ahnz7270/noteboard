@@ -1,0 +1,13 @@
+services:
+  blackbird-board:
+    image: blackbird-board:latest
+    container_name: blackbird-board
+    ports:
+      - "3005:3005"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - AUTH_SECRET=${AUTH_SECRET}
+      - NEXTAUTH_URL=https://blckbrd.ir/noteboard
+      - NEXT_PUBLIC_BASE_PATH=/noteboard
+      - PORT=3005
+    restart: always

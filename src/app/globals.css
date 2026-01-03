@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s infinite;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+}
+
+:root {
+  /* Pink Theme - Light (Blackbird Sleek Style) */
+  --background: #FFF5F7; /* very light pink */
+  --foreground: #831843; /* pink-900 */
+  
+  --card: #FFFFFF;
+  --card-foreground: #831843;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #831843;
+  
+  --primary: #DB2777; /* pink-600 */
+  --primary-foreground: #FFFFFF;
+  
+  --secondary: #FCE7F3; /* pink-100 */
+  --secondary-foreground: #9D174D; /* pink-800 */
+  
+  --muted: #FDF2F8; /* pink-50 */
+  --muted-foreground: #BE185D; /* pink-700 */
+  
+  --accent: #FDF2F8; /* pink-50 */
+  --accent-foreground: #831843;
+  
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #FCE7F3; /* pink-100 */
+  --input: #FCE7F3;
+  --ring: #DB2777;
+  
+  --radius: 1rem;
+  
+  /* Glass effect vars */
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(219, 39, 119, 0.1);
+  
+  --bg-color: #FFF5F7;
+  --text-color: #831843;
+}
+
+.dark {
+  /* Pink Theme - Dark (Blackbird Sleek Style) */
+  --background: #1C000B; /* very deep pink/black */
+  --foreground: #FDF2F8; /* pink-50 */
+  
+  --card: #2D0012;
+  --card-foreground: #FDF2F8;
+  
+  --popover: #2D0012;
+  --popover-foreground: #FDF2F8;
+  
+  --primary: #F472B6; /* pink-400 */
+  --primary-foreground: #1C000B;
+  
+  --secondary: #500724; /* pink-950 */
+  --secondary-foreground: #FBCFE8; /* pink-200 */
+  
+  --muted: #3D0018;
+  --muted-foreground: #F9A8D4; /* pink-300 */
+  
+  --accent: #3D0018;
+  --accent-foreground: #FDF2F8;
+  
+  --destructive: #991B1B;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: rgba(244, 114, 182, 0.15);
+  --input: rgba(244, 114, 182, 0.15);
+  --ring: #F472B6;
+  
+  /* Glass effect vars */
+  --glass-bg: rgba(28, 0, 11, 0.4);
+  --glass-border: rgba(244, 114, 182, 0.1);
+
+  --bg-color: #1C000B;
+  --text-color: #FDF2F8;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply bg-[var(--glass-bg)] border border-[var(--glass-border)] backdrop-blur-md;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(219, 39, 119, 0.15); /* pink-600 with opacity */
+    @apply border-primary/30;
+  }
+}
